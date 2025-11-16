@@ -29,7 +29,7 @@ router.post("/", (req, res) => {
 
     const pizzaExists = pizze.some((pizza) => pizza.naziv === narudzba.pizza);
     if (!pizzaExists) {
-      return res.send(`${narudzba.pizza} nije na meniju.`);
+      return res.status(404).send(`${narudzba.pizza} nije na meniju.`);
     }
   }
 
