@@ -18,12 +18,12 @@ router.get("/:id", (req, res) => {
 
   const pizza = pizze.find((p) => p.id === Number(id));
   if (isNaN(id)) {
-    res.json({
+    res.status(404).json({
       message: "Poslali ste id parmetar koji nije broj.",
     });
   }
   if (pizza) {
-    res.json(pizza);
+    return res.status(200).json(pizza);
   } else {
     res.status(404).json({
       message: "Pizza nije pronađena.",
@@ -40,7 +40,7 @@ router.put("/:id", (req, res) => {
 
   if (index !== -1) {
     pizze[index] = nova_pizza;
-    res.json(pizze[index]);
+    return res.status(200).json(pizze[index]);
   } else {
     res.json({ message: "Pizza s traženim ID-em ne postoji." });
   }
